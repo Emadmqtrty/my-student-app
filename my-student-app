@@ -1,0 +1,50 @@
+import streamlit as st
+import requests
+import random
+import string
+
+st.set_page_config(page_title="US Student System", page_icon="🇺🇸", layout="centered")
+
+def generate_user():
+    return ''.join(random.choice(string.ascii_lowercase + string.digits) for _ in range(8))
+
+# اختيار اللغة
+language = st.sidebar.selectbox("Language / اللغة", ["English", "العربية"])
+
+texts = {
+    "English": {
+        "title": "🇺🇸 US Student Identity System",
+        "name": "Full Name", "univ": "University", "id": "Student ID",
+        "btn": "Generate Card", "mail": "Your Temp Email:"
+    },
+    "العربية": {
+        "title": "🇺🇸 نظام الهوية الطلابية الأمريكي",
+        "name": "الاسم الكامل", "univ": "الجامعة", "id": "رقم الطالب",
+        "btn": "إنشاء البطاقة", "mail": "بريدك المؤقت:"
+    }
+}
+
+t = texts[language]
+st.title(t["title"])
+
+# مدخلات البيانات
+name = st.text_input(t["name"], "John Doe")
+univ = st.text_input(t["univ"], "Harvard University")
+st_id = st.text_input(t["id"], "100223344")
+
+# البريد المؤقت
+if 'user' not in st.session_state: st.session_state.user = generate_user()
+email = f"{st.session_state.user}@1secmail.com"
+st.info(f"{t['mail']} {email}")
+
+# زر إنشاء البطاقة
+if st.button(t["btn"]):
+    st.markdown(f"""
+    <div style="border:5px solid #002868; padding:20px; border-radius:15px; background:white; color:black; text-align:center;">
+        <h2 style="color:#bf0a30;">STUDENT ID</h2>
+        <p><b>Name:</b> {name}</p>
+        <p><b>University:</b> {univ}</p>
+        <p><b>ID:</b> {st_id}</p>
+    </div>
+    """, unsafe_allow_html=True)
+    st.balloons()
